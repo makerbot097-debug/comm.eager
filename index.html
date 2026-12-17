@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de com Activation C1</title>
+<meta name="claude:search" content="Outil de planning en ligne du plan de communication d'activation C1 du projet Saramba Manorina (EAGER). On entre comme lecteur sans identifiant ou comme éditeur ; chaque modification est proposée puis validée, avec un historique complet. Chronologie hebdomadaire par pilier, vue de la semaine, synthèse avec budget, style vert Eager, sorte de diagramme de Gantt partagé avec circuit de validation.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main id="start" hidden>
+  <div class="art">
+    <span class="k">Saramba Manorina · Communication</span>
+    <div>
+      <h1>Plan de com Activation C1</h1>
+      <p>Chronologie partagée des messages, canaux, équipes et budgets, de décembre à mars.</p>
+    </div>
+    <div class="weeks" aria-hidden="true"></div>
+  </div>
+  <div class="side">
+    <img src="img/eager.png" alt="Eager">
+    <div class="choice">
+      <h3>Lecteur</h3>
+      <p>Consulter le plan, la semaine en cours, la synthèse et l'historique. Sans identifiant.</p>
+      <button class="btn" id="asReader" type="button">Consulter le plan</button>
+    </div>
+    <form class="choice" id="lform" autocomplete="off">
+      <h3>Éditeur</h3>
+      <p>Proposer des modifications. Elles s'appliquent après validation.</p>
+      <label>Identifiant<input id="lu" name="lu" autocapitalize="off" spellcheck="false"></label>
+      <label>Mot de passe<input id="lp" name="lp" type="password"></label>
+      <p id="lerr" role="alert"></p>
+      <button class="btn pri" type="submit">Entrer en éditeur</button>
+    </form>
+  </div>
+</main>
+
+<div id="app" hidden>
+<header class="top">
+  <img src="img/eager.png" alt="Eager">
+  <span class="t">Saramba Manorina · Tronc commun</span>
+  <span class="who" id="who"></span>
+  <span class="role" id="role"></span>
+  <button class="btn sm" id="logout" type="button">Changer de mode</button>
+</header>
+<section class="band">
+  <div class="in">
+    <div class="row1">
+      <div>
+        <h1 id="ttl">Plan de communication · Activation C1</h1>
+        <div class="sub" id="span"></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <nav class="tabs" aria-label="Vues">
+      <a href="#chronologie" data-v="chronologie">Chronologie</a>
+      <a href="#semaine" data-v="semaine">Semaine</a>
+      <a href="#synthese" data-v="synthese">Synthèse</a>
+      <a href="#validations" data-v="validations" id="tabVal">Validations <span class="badge" id="nval" hidden></span></a>
+      <a href="#historique" data-v="historique">Historique</a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap">
+  <div id="stat" class="note" hidden></div>
+  <div class="tools" id="tools">
+    <input id="q" type="search" placeholder="Rechercher…" aria-label="Rechercher">
+    <select id="fp" aria-label="Pilier"></select>
+    <select id="fc" aria-label="Canal"></select>
+    <select id="ft" aria-label="Team"></select>
+    <span class="sp"></span>
+    <button class="btn pri ed" id="add" type="button">+ Action</button>
+    <button class="btn" id="xl" type="button" hidden>Exporter Excel</button>
+    <button class="btn ed" id="set" type="button">Paramètres</button>
+  </div>
+
+  <section id="v-chronologie" hidden>
+    <div class="legend" id="legend"></div>
+    <div class="gwrap" id="gw"></div>
+  </section>
+
+  <section id="v-semaine" hidden>
+    <div class="wk">
+      <button class="btn" id="wprev" type="button" aria-label="Semaine précédente">‹</button>
+      <h2 id="wlbl"></h2>
+      <button class="btn" id="wnow" type="button">Cette semaine</button>
+      <button class="btn" id="wnext" type="button" aria-label="Semaine suivante">›</button>
+    </div>
+    <div id="days"></div>
+  </section>
+
+  <section id="v-synthese" hidden><div class="syn" id="syn"></div></section>
+
+  <section id="v-validations" hidden><div id="vals"></div></section>
+
+  <section id="v-historique" hidden>
+    <div class="tools">
+      <select id="hs" aria-label="Statut">
+        <option value="">Toutes les décisions</option><option value="validee">Validées</option><option value="rejetee">Rejetées</option><option value="import">Imports</option>
+      </select>
+    </div>
+    <div id="hist"></div>
+  </section>
+</div>
+
+<footer class="foot">
+  <img class="c" src="img/consortium.png" alt="Consortium Saramba Manorina">
+  <img class="f" src="img/bailleurs.png" alt="Partenaires institutionnels et bailleurs">
+</footer>
+</div>
+
+<div class="dlg" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dt">
+  <form class="pn" id="dform">
+    <h2 id="dt">Action</h2>
+    <p class="info" id="dinfo"></p>
+    <label>Pilier<select id="f-pilier"></select></label>
+    <label>Message clé<textarea id="f-message" rows="4" required></textarea></label>
+    <div class="two">
+      <label>Canal<input id="f-canal" list="dl-canal"></label>
+      <label>Format<input id="f-format" list="dl-format"></label>
+      <label>Vecteur<input id="f-vecteur" list="dl-vecteur"></label>
+      <label>Boost<select id="f-boost"></select></label>
+      <label>Team<input id="f-team" list="dl-team"></label>
+      <label>Jour recommandé<select id="f-jour"></select></label>
+      <label>Nb jours<input id="f-nb" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label>Budget alloué (Ar)<input id="f-budget" type="number" min="0" step="1000" inputmode="numeric"></label>
+    </div>
+    <div>
+      <label style="margin-bottom:6px">Semaines de diffusion</label>
+      <div class="wchips" id="f-weeks"></div>
+      <p class="hint">1 clic = prévue · 2 clics = réalisée ✓ · 3 clics = retirée</p>
+    </div>
+    <label>Observations<textarea id="f-obs" rows="3" placeholder="Calcul du budget, lien du visuel, responsable…"></textarea></label>
+    <p class="hint" id="f-upd"></p>
+    <div class="acts">
+      <button class="btn pri" type="submit" id="dsave">Proposer</button>
+      <button class="btn pri" type="button" id="dsaveval" hidden>Proposer et valider</button>
+      <button class="btn" type="button" id="dclose">Fermer</button>
+      <button class="btn" type="button" id="ddup">Dupliquer</button>
+      <button class="btn dng" type="button" id="ddel">Proposer la suppression</button>
+    </div>
+  </form>
+</div>
+<datalist id="dl-canal"></datalist><datalist id="dl-format"></datalist><datalist id="dl-vecteur"></datalist><datalist id="dl-team"></datalist>
+
+<div class="dlg mid" id="confirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="ct">
+  <div class="pn" style="width:min(440px,100%)">
+    <h2 id="ct" style="font-size:24px"></h2>
+    <p id="cm" style="margin:0;color:var(--mut)"></p>
+    <div class="acts"><button class="btn dng" id="cyes" type="button">Confirmer</button><button class="btn" id="cno" type="button">Annuler</button></div>
+  </div>
+</div>
+
+<div class="dlg" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="stt">
+  <form class="pn" id="sform">
+    <h2 id="stt">Paramètres</h2>
+    <p class="info">Les changements de paramètres passent aussi par la validation.</p>
+    <label>Titre du plan<input id="s-titre"></label>
+    <div><label style="margin-bottom:6px">Piliers</label><div id="s-piliers" style="display:grid;gap:8px"></div>
+      <button class="btn sm" type="button" id="s-addp" style="margin-top:8px">+ Pilier</button></div>
+    <label>Semaines (lundi, une par ligne, JJ/MM/AAAA)<textarea id="s-sem" rows="6"></textarea></label>
+    <p class="hint" id="s-semerr"></p>
+    <div class="two">
+      <label>Canaux (un par ligne)<textarea id="s-canaux" rows="8"></textarea></label>
+      <label>Teams<textarea id="s-teams" rows="8"></textarea></label>
+      <label>Formats<textarea id="s-formats" rows="6"></textarea></label>
+      <label>Vecteurs<textarea id="s-vecteurs" rows="6"></textarea></label>
+    </div>
+    <label>Jours<textarea id="s-jours" rows="4"></textarea></label>
+    <label class="chk"><input type="checkbox" id="s-4y"> Règle des 4 yeux : un validateur ne peut pas valider ses propres propositions</label>
+    <div class="acts"><button class="btn pri" type="submit" id="ssave">Proposer</button><button class="btn pri" type="button" id="ssaveval" hidden>Proposer et valider</button><button class="btn" type="button" id="sclose">Annuler</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
